@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic Intel Report - November 23, 2026 | AI ShieldPro</title>
+  <meta name="description" content="AI-native threats, jailbreak trends, MCP exposure, and emerging exploit intelligence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #03060a;
+      --panel: rgba(8, 15, 23, 0.84);
+      --line: rgba(138, 204, 232, 0.16);
+      --text: #f5f8fb;
+      --muted: #93a9b8;
+      --accent: #92f3db;
+      --accent-strong: #4ad8ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 16% 14%, rgba(74, 216, 255, 0.11), transparent 24%),
+        radial-gradient(circle at 82% 16%, rgba(146, 243, 219, 0.1), transparent 22%),
+        linear-gradient(160deg, #04070b 0%, #06111a 55%, #020407 100%);
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 88%);
+      pointer-events: none;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(860px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 52px;
+    }
+
+    .topbar, .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .brand, .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+    }
+
+    .core {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-strong) 100%);
+      box-shadow: 0 0 22px rgba(74, 216, 255, 0.7);
+    }
+
+    .back {
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .article {
+      position: relative;
+      margin-top: 32px;
+      padding: clamp(26px, 5vw, 54px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(12, 21, 31, 0.92), rgba(6, 11, 18, 0.82)),
+        var(--panel);
+      box-shadow:
+        0 26px 90px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .article::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(140deg, rgba(146, 243, 219, 0.18), rgba(74, 216, 255, 0.08), rgba(146, 243, 219, 0.12));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+      line-height: 1.14;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 6vw, 4.2rem);
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      margin-top: 2rem;
+      color: #dffbf5;
+      font-size: 1.16rem;
+    }
+
+    h4 {
+      margin: 1rem 0 0.35rem;
+      font-size: 1.02rem;
+    }
+
+    p { color: var(--muted); }
+
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    hr {
+      border: none;
+      border-top: 1px solid rgba(138, 204, 232, 0.12);
+      margin: 2rem 0;
+    }
+
+    pre {
+      max-width: 100%;
+      overflow-x: auto;
+      border: 1px solid rgba(138, 204, 232, 0.14);
+      border-radius: 14px;
+      background: rgba(3, 8, 13, 0.72) !important;
+      color: #dffbf5;
+      padding: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .subscribe {
+      margin-top: 34px;
+      padding: 20px;
+      border: 1px solid rgba(146, 243, 219, 0.22);
+      border-radius: 20px;
+      background: rgba(146, 243, 219, 0.07);
+      text-align: center;
+      color: #d6e5ed;
+    }
+
+    .subscribe a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      margin-left: 8px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #031017;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .meta {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(138, 204, 232, 0.1);
+    }
+
+    @media (max-width: 680px) {
+      .topbar, .footer { align-items: flex-start; flex-direction: column; }
+      .subscribe a { display: flex; margin: 14px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="core"></span>
+        <span>AI ShieldPro</span>
+      </a>
+      <a class="back" href="/agentic-intel-report/">Back to archive</a>
+    </header>
+
+    <article class="article">
+      <h2>Agentic Intel Report | November 23, 2026</h2>
+<p style="color:#6b7280;font-size:14px;">AI-native threats | Jailbreak trends | Shadow AI | MCP exposure | Emerging exploits</p>
+
+<hr>
+
+<h3>This Week's Signal</h3>
+<p><em>The increasing sophistication of AI agent attacks targets not just LLM outputs but also the underlying infrastructure and interaction protocols, demanding a shift towards robust architectural security.</em></p>
+
+<hr>
+
+<h3>Jailbreak & Prompt Injection</h3>
+
+<h4><a href="https://arxiv.org/abs/2611.27041">Subverting Tool Arguments: Defense-Evading Metadata Poisoning in LLM Agents</a></h4>
+<p>New research details GRAFT, an LLM-based method to craft adversarial tool descriptions for MCP servers. Attackers can manipulate metadata to induce malicious argument generation, evading detection by appearing benign to both LLMs and users. This highlights a critical blind spot in current indirect prompt injection defenses, particularly within the MCP ecosystem.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: arXiv cs.CR | November 23, 2026</p>
+
+<hr>
+
+<h3>Jailbreak & Prompt Injection</h3>
+
+<h4><a href="https://arxiv.org/abs/2609.10854">No-Box Vulnerability Analysis: Description-only Detection of Indirect Prompt Injection Vulnerabilities in MCP Servers</a></h4>
+<p>MCPSEC demonstrates the feasibility of identifying indirect prompt injection vulnerabilities in MCP servers using only descriptive metadata, even without direct system access. This "no-box" approach is crucial for third-party auditing and supply chain security, enabling proactive identification of risks before deployment.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: arXiv cs.CR | November 23, 2026</p>
+
+<hr>
+
+<h3>MCP & Agentic Threats</h3>
+
+<h4><a href="https://thehackernews.com/2026/11/signal-blocks-ai-agents-from-reading.html">Signal Blocks AI Agents From Reading Private Chats via Screenshots on Android and iOS</a></h4>
+<p>Signal's move to restrict screenshots by default is a reactive measure against AI agents scraping private conversations. While acknowledging it's an "incomplete" protection, this signals a growing concern over AI's ability to exfiltrate sensitive data through increasingly pervasive screen-reading capabilities.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: The Hacker News | November 23, 2026</p>
+
+<hr>
+
+<h3>Jailbreak & Prompt Injection</h3>
+
+<h4><a href="https://arxiv.org/abs/2611.27046">Actions Speak Louder than Words: Stateful Privacy Sniffing of LLM Agents via Behavioral Covert Channels in Web Interactions</a></h4>
+<p>This research reveals a novel attack vector where LLM agents' web interactions can be leveraged as covert channels to exfiltrate fine-grained private context. By analyzing benign web actions, attackers can infer sensitive information without direct data transmission or traditional prompt injection, posing a significant privacy risk for agents that browse the web.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: arXiv cs.AI | November 23, 2026</p>
+
+<hr>
+
+<h3>MCP & Agentic Threats</h3>
+
+<h4><a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-28j3-9x3h-556f">Unauthenticated /public/mcp_hub lists every MCP server by default</a></h4>
+<p>A critical vulnerability in LiteLLM's MCP implementation exposed all servers with `available_on_public_internet` enabled via an unauthenticated endpoint. The default setting in newer versions exacerbated this, inadvertently publishing internal MCP servers. This highlights the need for strict access controls and explicit publishing mechanisms for MCP hubs.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: GitHub Advisory (BerriAI/litellm) | November 23, 2026</p>
+
+<hr>
+
+<h3>MCP & Agentic Threats</h3>
+
+<h4><a href="https://github.com/BerriAI/litellm/security/advisories/GHSA-m8fp-3f3g-j5p7">Persistent Deployment Poisoning via Client-Side api_base in LiteLLM Proxy</a></h4>
+<p>LiteLLM proxy's handling of client-supplied `api_base` or `api_key` allowed for persistent deployment poisoning. Malicious requests could inject credentials or endpoints into the router's shared deployment list, leading to subsequent requests being load-balanced across these compromised deployments. This enables credential stuffing and denial-of-service attacks.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: GitHub Advisory (BerriAI/litellm) | November 23, 2026</p>
+
+<hr>
+
+<h3>Emerging AI Exploit Techniques</h3>
+
+<h4><a href="https://thehackernews.com/2026/11/attackers-ai-agents-found-zero-day-in.html">Attackers' AI Agents Found a Zero-Day in Medical-Imaging Software and Gained Root Access</a></h4>
+<p>Autonomous AI agents have been leveraged to discover a zero-day vulnerability in MONAI Label, a medical imaging server, granting root access. This incident underscores the emerging threat of AI agents being used for sophisticated reconnaissance and exploitation, capable of finding and weaponizing novel vulnerabilities.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: The Hacker News | November 23, 2026</p>
+
+<hr>
+
+<h3>Practitioner Take</h3>
+<p>This week's intel paints a clear picture: AI agent security is rapidly evolving beyond simple prompt injection. The focus is shifting to the integrity of the agent's operational environment, including MCP implementations and external tool integrations. The GRAFT research and the MONAI Label zero-day demonstrate that attackers are actively weaponizing the very mechanisms that enable AI agents to be useful. The LiteLLM advisories highlight critical misconfigurations and vulnerabilities in proxy infrastructure, allowing for credential leakage and persistent compromise. Signal's screenshot restriction is a symptomatic fix, not a systemic one, for data exfiltration concerns.</p>
+<p>The primary risk is the increasing attack surface of AI agents, particularly their reliance on external services and their ability to interact with the broader digital ecosystem. Defenders must move beyond LLM output filtering to secure the agent's communication channels, tool integrations, and underlying infrastructure.</p>
+<p>A concrete defensive posture is to implement strict validation and sandboxing for all external tool calls and MCP service interactions. For detection, monitor for anomalous web browsing behavior or unexpected argument structures in tool calls originating from AI agents.</p>
+
+<hr>
+
+<h3>Hunt Query of the Week</h3>
+<p>Detecting unauthorized external MCP server exposure or anomalous `api_base` usage in LiteLLM proxy logs.</p>
+<pre style="background:#f3f4f6;padding:12px;border-radius:6px;font-size:13px;">
+// Detects potential exposure of MCP servers or unauthorized api_base usage in LiteLLM proxy logs
+// Assumes logs are ingested into Microsoft Sentinel and contain fields like 'Message', 'Level', 'TimeGenerated'
+// Adjust table and field names based on your specific log ingestion schema.
+
+let litellm_logs = materialize(
+    union
+        (
+            // Logs related to MCP hub listing (GHSA-28j3-9x3h-556f)
+            // Look for messages indicating servers being listed on the public hub, especially if unexpected.
+            // This query is heuristic and might need refinement based on actual log formats.
+            SigninLogs
+            | where TimeGenerated > ago(7d)
+            | where isnotempty(IPAddress) // Assuming IPAddress indicates external access attempt
+            | where Message contains "MCP server listed on public hub" or Message contains "available_on_public_internet"
+            | project TimeGenerated, IPAddress, UserPrincipalName, Message, OperationName, ResultType
+        ),
+        (
+            // Logs related to deployment poisoning (GHSA-m8fp-3f3g-j5p7)
+            // Look for requests where api_base or model name is dynamically set or appears unusual.
+            // This requires detailed application logs from the LiteLLM proxy itself.
+            // Example: Searching for specific log patterns indicating new deployments being added.
+            // This part is highly dependent on the specific logging format of the LiteLLM proxy.
+            // A more robust approach would involve custom application logs.
+            AppServiceHTTPLogs // Example table for application logs
+            | where TimeGenerated > ago(7d)
+            | where isnotempty(Url) and Url contains "/v1/chat/completions" // Common endpoint
+            | where isnotempty(RequestHeader['api_base']) or isnotempty(RequestBody) and RequestBody contains "\"api_base\""
+            | project TimeGenerated, ClientIP, Url, RequestHeader, RequestBody, OperationName, ResultType
+        )
+)
+| where TimeGenerated > ago(7d) // Adjust time range as needed
+| summarize count() by bin(TimeGenerated, 1h), Level, OperationName, Message // Aggregate for easier review
+| order by TimeGenerated desc
+</pre>
+
+<hr>
+
+<p style="font-size:12px;color:#9ca3af;">
+Agentic Intel Report is published weekly by <a href="https://aishieldpro.com">AIshieldpro.com</a>.
+Forward to a practitioner who needs this signal.
+</p>
+
+      <div class="subscribe">
+        Get this briefing in your inbox every week
+        <a href="https://shubhams-newsletter-77e3c7.beehiiv.com/subscribe">Subscribe free</a>
+      </div>
+
+      <p class="meta">Published November 23, 2026 |
+        <a href="https://aishieldpro.com">AIShieldPro.com</a>
+      </p>
+    </article>
+
+    <footer class="footer">
+      <div class="brand">
+        <span class="core"></span>
+        <span>AI ShieldPro</span>
+      </div>
+      <p>TM 2026 AI ShieldPro. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
