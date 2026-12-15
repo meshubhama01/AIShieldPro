@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic Intel Report - December 15, 2026 | AI ShieldPro</title>
+  <meta name="description" content="AI-native threats, jailbreak trends, MCP exposure, and emerging exploit intelligence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #03060a;
+      --panel: rgba(8, 15, 23, 0.84);
+      --line: rgba(138, 204, 232, 0.16);
+      --text: #f5f8fb;
+      --muted: #93a9b8;
+      --accent: #92f3db;
+      --accent-strong: #4ad8ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; min-height: 100%; }
+
+    body {
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 16% 14%, rgba(74, 216, 255, 0.11), transparent 24%),
+        radial-gradient(circle at 82% 16%, rgba(146, 243, 219, 0.1), transparent 22%),
+        linear-gradient(160deg, #04070b 0%, #06111a 55%, #020407 100%);
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 88%);
+      pointer-events: none;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(860px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 52px;
+    }
+
+    .topbar, .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .brand, .back {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+    }
+
+    .core {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, var(--accent) 0%, var(--accent-strong) 100%);
+      box-shadow: 0 0 22px rgba(74, 216, 255, 0.7);
+    }
+
+    .back {
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .article {
+      position: relative;
+      margin-top: 32px;
+      padding: clamp(26px, 5vw, 54px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        linear-gradient(180deg, rgba(12, 21, 31, 0.92), rgba(6, 11, 18, 0.82)),
+        var(--panel);
+      box-shadow:
+        0 26px 90px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .article::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(140deg, rgba(146, 243, 219, 0.18), rgba(74, 216, 255, 0.08), rgba(146, 243, 219, 0.12));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Plus Jakarta Sans", "Manrope", sans-serif;
+      line-height: 1.14;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 6vw, 4.2rem);
+      letter-spacing: -0.04em;
+    }
+
+    h3 {
+      margin-top: 2rem;
+      color: #dffbf5;
+      font-size: 1.16rem;
+    }
+
+    h4 {
+      margin: 1rem 0 0.35rem;
+      font-size: 1.02rem;
+    }
+
+    p { color: var(--muted); }
+
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+    hr {
+      border: none;
+      border-top: 1px solid rgba(138, 204, 232, 0.12);
+      margin: 2rem 0;
+    }
+
+    pre {
+      max-width: 100%;
+      overflow-x: auto;
+      border: 1px solid rgba(138, 204, 232, 0.14);
+      border-radius: 14px;
+      background: rgba(3, 8, 13, 0.72) !important;
+      color: #dffbf5;
+      padding: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .subscribe {
+      margin-top: 34px;
+      padding: 20px;
+      border: 1px solid rgba(146, 243, 219, 0.22);
+      border-radius: 20px;
+      background: rgba(146, 243, 219, 0.07);
+      text-align: center;
+      color: #d6e5ed;
+    }
+
+    .subscribe a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      margin-left: 8px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #031017;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .meta {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(138, 204, 232, 0.1);
+    }
+
+    @media (max-width: 680px) {
+      .topbar, .footer { align-items: flex-start; flex-direction: column; }
+      .subscribe a { display: flex; margin: 14px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="core"></span>
+        <span>AI ShieldPro</span>
+      </a>
+      <a class="back" href="/agentic-intel-report/">Back to archive</a>
+    </header>
+
+    <article class="article">
+      <h2>Agentic Intel Report | December 15, 2026</h2>
+<p style="color:#6b7280;font-size:14px;">AI-native threats | Jailbreak trends | Shadow AI | MCP exposure | Emerging exploits</p>
+
+<hr>
+
+<h3>This Week's Signal</h3>
+<p><em>The persistent vulnerability of AI agents to embedded malicious instructions, coupled with the growing complexity of their operational environments, demands a renewed focus on robust input validation and state management.</em></p>
+
+<hr>
+
+<h3>Jailbreak & Prompt Injection</h3>
+
+<h4><a href="https://arxiv.org/abs/2612.18001">Back to Reverse-Time Dynamics: Quantifying Intrinsic Text-Conditioned Jailbreak Sensitivity in Text-to-Image Generative Models</a></h4>
+<p>New research quantifies inherent jailbreak sensitivity in T2I models by analyzing how text-conditioning perturbations propagate through generative dynamics. This analytical approach moves beyond adversarial prompt engineering to understand the underlying generative process, suggesting that intrinsic vulnerabilities may be difficult to fully eliminate through superficial defenses.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: arXiv cs.AI | December 15, 2026</p>
+
+<hr>
+
+<h3>Jailbreak & Prompt Injection</h3>
+
+<h4><a href="https://arxiv.org/abs/2612.17952">TOAST: Requirement Compilation and Trusted Refinement against Prompt Injection</a></h4>
+<p>This paper introduces TOAST, a novel defense against indirect prompt injection (IPI) that reframes the problem as online trust inference over compiled security requirements. By focusing on the source of data rather than its content, TOAST offers a more dynamic and potentially effective approach to securing LLM agents against data-driven attacks, particularly in tool-calling scenarios.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: arXiv cs.AI | December 15, 2026</p>
+
+<hr>
+
+<h3>MCP & Agentic Threats</h3>
+
+<h4><a href="https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images">'Dolos' AI Attack Hides Malicious Instructions Inside Images</a></h4>
+<p>The Dolos attack highlights a sophisticated steganographic technique for embedding malicious instructions within image data, representing an advanced form of prompt injection targeting AI agents. This method bypasses traditional text-based defenses by concealing commands within seemingly innocuous visual content, posing a significant threat to agentic workflows.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: Dark Reading | December 15, 2026</p>
+
+<hr>
+
+<h3>MCP & Agentic Threats</h3>
+
+<h4><a href="https://arxiv.org/abs/2612.18401">How Much Delegation State Must Language Model Agents Carry Across CLI and MCP Calls?</a></h4>
+<p>This research probes the critical issue of state management for LLM agents interacting with diverse interfaces like CLIs and MCPs, each with distinct access control mechanisms. The paper questions what information agents must retain to maintain security and context across these varied execution environments, emphasizing the need for careful delegation and permission tracking.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: arXiv cs.AI | December 15, 2026</p>
+
+<hr>
+
+<h3>MCP & Agentic Threats</h3>
+
+<h4><a href="https://arxiv.org/abs/2612.17438">The Agentic Task Ecosystem: A Supply-Side Record of Agentic Automation</a></h4>
+<p>The Agentic Task Ecosystem (ATE) dataset provides a large-scale, supply-side view of available agent tooling, offering insights into the emerging landscape of AI automation. Analysis reveals a significant gap between available tools and structured task definitions, indicating potential for misconfiguration and unintended agent behavior as the ecosystem matures.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: arXiv cs.AI | December 15, 2026</p>
+
+<hr>
+
+<h3>MCP & Agentic Threats</h3>
+
+<h4><a href="https://arxiv.org/abs/2612.18102">CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery</a></h4>
+<p>CyberPlayground introduces a realistic and controllable benchmark for evaluating LLM agents' ability to discover vulnerabilities in software repositories. This resource addresses limitations of existing benchmarks by providing synthetic vulnerabilities and audit tasks that mitigate pre-training contamination and offer deeper insights into agent auditing capabilities.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: arXiv cs.AI | December 15, 2026</p>
+
+<hr>
+
+<h3>Emerging AI Exploit Techniques</h3>
+
+<h4><a href="https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html">F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability</a></h4>
+<p>F5 has reported active exploitation of vulnerabilities affecting BIG-IP APM, AI Guardrails, and AI Red Team components. Specifically, CVE-2026-144435 impacts the Web Interface of AI Guardrails and AI Red Team, highlighting the need for immediate patching and review of configurations related to AI-driven security features.</p>
+<p style="font-size:12px;color:#9ca3af;">Source: The Hacker News | December 15, 2026</p>
+
+<hr>
+
+<h3>Practitioner Take</h3>
+<p>This week's intel underscores a critical convergence: AI agents are becoming more capable and integrated, but their attack surface is expanding rapidly. The Dolos attack and research into intrinsic jailbreak sensitivity demonstrate that attackers are moving beyond simple prompt manipulation to exploit the very nature of AI generation and data handling. The complexity of MCP and CLI interactions, coupled with the sheer volume of tools in the agentic ecosystem, creates fertile ground for both direct manipulation and subtle data exfiltration. CISOs and security teams must prioritize robust input sanitization across all data modalities (text, image, etc.) and implement granular, context-aware access controls for agentic workflows. Continuous monitoring for anomalous tool usage and unexpected data flows is paramount.</p>
+
+<hr>
+
+<h3>Hunt Query of the Week</h3>
+<p>This week's focus on embedded malicious instructions within images and the broader agentic task ecosystem suggests a need to monitor for unusual data handling. The following KQL query for Microsoft Sentinel can help detect potential shadow AI tool usage by identifying PowerShell commands that interact with cloud storage services without a clear user-initiated context.</p>
+<pre style="background:#f3f4f6;padding:12px;border-radius:6px;font-size:13px;">
+DeviceProcessEvents
+| where FileName =~ "powershell.exe"
+| where CommandLine contains "Invoke-RestMethod" or CommandLine contains "azcopy" or CommandLine contains "aws s3 cp" or CommandLine contains "gsutil cp"
+| where CommandLine !contains "scheduled task" and CommandLine !contains "user initiated" // Basic exclusion for known legitimate uses
+| summarize count() by DeviceName, InitiatingProcessFileName, CommandLine, bin(TimeGenerated, 1h)
+| where count_ &gt; 5 // Threshold for suspicious activity
+</pre>
+
+<hr>
+
+<p style="font-size:12px;color:#9ca3af;">
+Agentic Intel Report is published weekly by <a href="https://aishieldpro.com">AIshieldpro.com</a>.
+Forward to a practitioner who needs this signal.
+</p>
+
+      <div class="subscribe">
+        Get this briefing in your inbox every week
+        <a href="https://shubhams-newsletter-77e3c7.beehiiv.com/subscribe">Subscribe free</a>
+      </div>
+
+      <p class="meta">Published December 15, 2026 |
+        <a href="https://aishieldpro.com">AIShieldPro.com</a>
+      </p>
+    </article>
+
+    <footer class="footer">
+      <div class="brand">
+        <span class="core"></span>
+        <span>AI ShieldPro</span>
+      </div>
+      <p>TM 2026 AI ShieldPro. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
